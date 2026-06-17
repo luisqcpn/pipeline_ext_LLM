@@ -1,0 +1,27 @@
+# Claude Code local config
+.claude/
+
+# Environment & secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Pipeline output (data, not tracked)
+output/*.csv
+pipeline.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
