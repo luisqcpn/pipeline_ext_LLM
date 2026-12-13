@@ -6,6 +6,7 @@
 ![Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-google--genai-4285F4?style=flat&logo=google&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?style=flat&logo=pydantic&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?style=flat&logo=pandas&logoColor=white)
+![tests](https://github.com/luisqcpn/pipeline_ext_LLM/actions/workflows/tests.yml/badge.svg)
 
 ---
 
@@ -92,6 +93,16 @@ CTR-003      QUIMICA INDUSTRIAL BRASIL   R$ 2.350.000,00 anuais   MEDIO        R
 
 ---
 
+## Tests
+
+```bash
+pytest -q
+```
+
+8 offline unit tests (the Gemini client is faked, so no API key is needed) check that the schema rejects invalid risk levels, that model output is flattened into a CSV-ready row, that a missing structured response raises a clear error, that **one failing contract does not stop the batch** while a fully failed run stops loudly, that the API key is required, and that Portuguese accents survive the CSV export. They run on every push with GitHub Actions.
+
+---
+
 ## Tech Stack & Design Decisions
 
 | Concern | Choice | Rationale |
@@ -151,6 +162,7 @@ pipeline_ext_LLM/
 ├── analyzer.py           # Gemini client wrapper, prompt construction, response parsing
 ├── models.py             # Pydantic schema (ContractAnalysis + NivelRisco enum)
 ├── sample_contracts.py   # Three realistic Brazilian contracts for demonstration
+├── tests/                # offline unit tests (pytest)
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
